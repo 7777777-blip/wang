@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="wabi-sabi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素序 SŌJO APPAREL | 日系極簡膠囊衣櫥選品</title>
+  <meta name="description" content="萬能科技大學《創意發想與實踐》期中微型創業企劃：素序 SŌJO 日系極簡膠囊衣櫥，回歸質素與純粹。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       CSS CUSTOM PROPERTIES & MULTI-THEME SYSTEM (現代日系極簡與多風格切換)
+       ========================================================================== */
+    :root, [data-theme="wabi-sabi"] {
+      --bg-primary: #F7F5F0;          /* 暖和紙米白 */
+      --bg-secondary: #EFECE6;        /* 淺亞麻灰 */
+      --bg-card: #FFFFFF;             /* 純白卡片 */
+      --text-main: #2B2A27;           /* 炭黑墨色 */
+      --text-muted: #736F66;          /* 枯茶灰褐 */
+      --text-light: #9C978D;          /* 淺淡灰 */
+      --accent: #9A7B56;              /* 栗皮木褐 */
+      --accent-hover: #7D6343;        /* 濃栗褐 */
+      --accent-subtle: #F0EAE1;       /* 淺褐背景 */
+      --border-color: #E2DDD5;        /* 柔和邊界 */
+      --border-focus: #9A7B56;        /* 焦點色 */
+      --shadow-sm: 0 2px 8px rgba(43, 42, 39, 0.04);
+      --shadow-md: 0 8px 24px rgba(43, 42, 39, 0.07);
+      --badge-bg: #EAE5DC;
+      --badge-text: #5E584E;
+      --font-serif: "Shippori Mincho", "Noto Serif JP", "Songti TC", serif;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-theme="modern-noir"] {
+      --bg-primary: #121314;          /* 現代暗黑 */
+      --bg-secondary: #1C1E20;        /* 炭石深灰 */
+      --bg-card: #24272A;             /* 深灰卡片 */
+      --text-main: #F2F3F4;           /* 純白文字 */
+      --text-muted: #9EADB8;          /* 冷灰襯字 */
+      --text-light: #6E7982;          /* 暗冷灰 */
+      --accent: #E0A96D;              /* 金澄點綴 */
+      --accent-hover: #F2BD86;        /* 亮金 */
+      --accent-subtle: #2C261F;       /* 深褐點綴 */
+      --border-color: #31363B;        /* 深灰邊框 */
+      --border-focus: #E0A96D;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --badge-bg: #2C3035;
+      --badge-text: #E0A96D;
+    }
+
+    [data-theme="showa-retro"] {
+      --bg-primary: #F4EFE6;          /* 昭和懷舊米紙 */
+      --bg-secondary: #E8DECE;        /* 復古舊羊皮 */
+      --bg-card: #FCFAF6;             /* 暖白卡片 */
+      --text-main: #262E3B;           /* 藍靛墨 */
+      --text-muted: #5E6977;          /* 灰藍色 */
+      --text-light: #8E98A5;          /* 淺灰藍 */
+      --accent: #BD5338;              /* 朱緋赤紅 */
+      --accent-hover: #A03D24;        /* 深緋紅 */
+      --accent-subtle: #F6E7E2;       /* 淺朱底色 */
+      --border-color: #D9CEC0;        /* 舊書邊框 */
+      --border-focus: #BD5338;
+      --shadow-sm: 0 2px 8px rgba(38, 46, 59, 0.05);
+      --shadow-md: 0 8px 24px rgba(38, 46, 59, 0.08);
+      --badge-bg: #EAE0D2;
+      --badge-text: #BD5338;
+    }
+
+    [data-theme="matcha-mist"] {
+      --bg-primary: #F3F6F2;          /* 抹茶淡綠白 */
+      --bg-secondary: #E3ECE1;        /* 竹霧淺青 */
+      --bg-card: #FFFFFF;             /* 白玉卡片 */
+      --text-main: #1E281F;           /* 深苔綠黑 */
+      --text-muted: #596B5B;          /* 苔草灰綠 */
+      --text-light: #869988;          /* 嫩竹淡綠 */
+      --accent: #4A6E51;              /* 常盤深綠 */
+      --accent-hover: #36533B;        /* 濃青綠 */
+      --accent-subtle: #E2ECE3;       /* 淺綠襯底 */
+      --border-color: #D3DFD2;        /* 柔竹邊框 */
+      --border-focus: #4A6E51;
+      --shadow-sm: 0 2px 8px rgba(30, 40, 31, 0.04);
+      --shadow-md: 0 8px 24px rgba(30, 40, 31, 0.07);
+      --badge-bg: #DFEADF;
+      --badge-text: #36533B;
+    }
+
+    /* ==========================================================================
+       BASE STYLES & RESET
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif-font {
+      font-family: var(--font-serif);
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Section Headers */
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .section-subtitle {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--accent-subtle);
+      border-radius: 99px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-subtle);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.3s;
+    }
+    [data-theme="modern-noir"] .navbar {
+      background-color: rgba(18, 19, 20, 0.92);
+    }
+    [data-theme="showa-retro"] .navbar {
+      background-color: rgba(244, 239, 230, 0.92);
+    }
+    [data-theme="matcha-mist"] .navbar {
+      background-color: rgba(243, 246, 242, 0.92);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-kanji {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 0.15rem 0.45rem;
+      line-height: 1;
+      border-radius: 2px;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      position: relative;
+      padding: 0.4rem 0;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Style Switcher Selector */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 0.25rem 0.6rem;
+    }
+
+    .theme-switcher label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .theme-select {
+      background: transparent;
+      border: none;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       HERO BANNER SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 6rem 0 5rem;
+      background: radial-gradient(circle at 80% 20%, var(--accent-subtle) 0%, transparent 60%);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+    }
+
+    .course-badge .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-slogan {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .hero-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 2.2rem;
+      max-width: 580px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .hero-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    /* Hero Visual Card (Japanese Minimalist Art) */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card-art {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 4/5;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-art::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, var(--accent-subtle) 0%, transparent 70%);
+      opacity: 0.7;
+    }
+
+    .vertical-calligraphy {
+      writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      letter-spacing: 0.35em;
+      color: var(--text-main);
+      align-self: flex-end;
+      height: 60%;
+      line-height: 1.6;
+      border-left: 1px solid var(--border-color);
+      padding-left: 1rem;
+    }
+
+    .hero-card-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.2rem;
+    }
+
+    .hero-card-bottom h5 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-card-bottom p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       BRAND STORY & PHILOSOPHY (品牌故事與創立緣起)
+       ========================================================================== */
+    .brand-story-section {
+      padding: 6rem 0;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .story-quote {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.8;
+      color: var(--text-main);
+      margin-bottom: 2rem;
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .story-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .story-feature-box {
+      background: var(--bg-primary);
+      padding: 1.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .story-feature-box h4 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .story-feature-box p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Visual Textile Illustration */
+    .textile-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .textile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .spec-item .label {
+      color: var(--text-muted);
+    }
+
+    .spec-item .value {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       ACADEMIC ANALYSIS SECTION (步驟 1-6 行銷學理分析精華)
+       ========================================================================== */
+    .academic-section {
+      padding: 6rem 0;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .academic-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.7rem 1.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-btn .step-no {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      font-family: var(--font-serif);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .analysis-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analysis-header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .analysis-header h3 {
+      font-size: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .analysis-header .step-tag {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Step 1: Pain Points Grid */
+    .pain-point-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pain-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 1.8rem;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .pain-box-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.35;
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .pain-box h4 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 0.8rem;
+    }
+
+    .pain-box p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* Step 2: PESTC Grid */
+    .pestc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .pestc-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+    }
+
+    .pestc-letter {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #FFF;
+      border-radius: 50%;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .pestc-card h5 {
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .pestc-card p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    /* Step 3: Resources & Defense */
+    .resource-defense-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .resource-subcard {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.8rem;
+    }
+
+    .resource-subcard h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.8rem;
+    }
+
+    .point-list {
+      list-style: none;
+    }
+
+    .point-list li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      position: relative;
+      padding-left: 1.3rem;
+      line-height: 1.6;
+    }
+
+    .point-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Step 4: SWOT 4-Quadrant Matrix */
+    .swot-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .swot-quadrant {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.8rem;
+      position: relative;
+    }
+
+    .swot-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.8rem;
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .swot-quadrant h4 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 0.8rem;
+    }
+
+    .swot-quadrant p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* Step 5: SMART & Three Transcends */
+    .smart-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+    }
+
+    .smart-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .smart-table th, .smart-table td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .smart-table th {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    .transcend-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .transcend-box h4 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .transcend-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .transcend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .transcend-item h5 {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .transcend-item p {
+      font-size: 0.85rem;
+      margin-bottom: 0;
+    }
+
+    /* Step 6: STP & 4P */
+    .stp-4p-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stp-box, .four-p-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.8rem;
+    }
+
+    .stp-box h4, .four-p-box h4 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.6rem;
+    }
+
+    /* ==========================================================================
+       PRODUCT SHOWCASE (三款核心商品卡片)
+       ========================================================================== */
+    .product-section {
+      padding: 6rem 0;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .product-image-container {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--bg-secondary);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Minimalist Fashion SVG Silhouette / Illustration */
+    .apparel-svg {
+      width: 75%;
+      height: 75%;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .apparel-svg {
+      transform: scale(1.05);
+    }
+
+    .product-badge-corner {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    .product-body {
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-series {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .product-name {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+      font-family: var(--font-serif);
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .product-specs {
+      border-top: 1px dashed var(--border-color);
+      border-bottom: 1px dashed var(--border-color);
+      padding: 0.8rem 0;
+      margin-bottom: 1.2rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+    .spec-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .product-price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-light);
+      margin-left: 0.2rem;
+    }
+
+    /* Bundle Offer Box */
+    .bundle-offer-card {
+      margin-top: 3.5rem;
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-subtle) 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .bundle-info h4 {
+      font-size: 1.5rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .bundle-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .bundle-price-cta {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .bundle-price {
+      text-align: right;
+    }
+
+    .original-price {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+
+    .special-price {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       PRE-ORDER INTENT REGISTRATION MODAL & SECTION (預購意向登記)
+       ========================================================================== */
+    .registration-section {
+      padding: 6rem 0;
+      background-color: var(--bg-primary);
+    }
+
+    .form-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-intro {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.5rem;
+    }
+
+    .form-intro h3 {
+      font-size: 1.8rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-intro p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-label .req {
+      color: var(--accent);
+      margin-left: 0.2rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--border-focus);
+      background: var(--bg-card);
+    }
+
+    .form-help {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 0.3rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .custom-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .custom-checkbox input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .submit-btn-wrap {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      max-width: 500px;
+      width: 100%;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .modal-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+
+    /* Realtime intent records table (MVP Verification Simulation) */
+    .intent-history-box {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .intent-history-box h5 {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .intent-list {
+      list-style: none;
+      max-height: 140px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .intent-list li {
+      padding: 0.4rem 0.6rem;
+      background: var(--bg-primary);
+      border-radius: 4px;
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       COURSE METADATA & FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 4rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-col p {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* Floating Quick Pre-Order Pill */
+    .floating-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 90;
+      background: var(--accent);
+      color: #FFF;
+      padding: 0.8rem 1.4rem;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .floating-cta:hover {
+      transform: translateY(-3px);
+      background-color: var(--accent-hover);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (RWD)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+      }
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-slogan {
+        border-left: none;
+        border-bottom: 2px solid var(--accent);
+        padding-left: 0;
+        padding-bottom: 0.5rem;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pestc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pestc-card:last-child {
+        grid-column: 1 / -1;
+      }
+      .pain-point-grid {
+        grid-template-columns: 1fr;
+      }
+      .swot-matrix, .resource-defense-grid, .smart-grid, .stp-4p-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-wrapper {
+        padding: 2rem 1.2rem;
+      }
+      .bundle-offer-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .bundle-price-cta {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .floating-cta {
+        bottom: 1.2rem;
+        right: 1.2rem;
+        padding: 0.7rem 1.1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-brand">
+        <span class="brand-kanji">素</span>
+        <div class="brand-meta">
+          <span class="brand-name">素序 SŌJO</span>
+          <span class="brand-tag">JAPANESE CAPSULE APPAREL</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#academic">學理分析(SOP 1-6)</a></li>
+        <li><a href="#products">膠囊三單品</a></li>
+        <li><a href="#preorder">預購登記</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Interactive Theme Switcher (可更改風格) -->
+        <div class="theme-switcher">
+          <label for="themeSelect">🎨 風格：</label>
+          <select id="themeSelect" class="theme-select" aria-label="切換網頁風格">
+            <option value="wabi-sabi">侘寂自然 (預設)</option>
+            <option value="modern-noir">現代暗黑 (Noir)</option>
+            <option value="showa-retro">昭和復古 (Retro)</option>
+            <option value="matcha-mist">抹茶竹霧 (Zen)</option>
+          </select>
+        </div>
+
+        <a href="#preorder" class="btn btn-primary btn-sm">意向登記</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       HERO BANNER SECTION
+       ========================================================================== -->
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="course-badge">
+          <span class="dot"></span>
+          <span>萬能科技大學《創意發想與實踐》期中微型創業專案 (11501)</span>
+        </div>
+        <h1 class="hero-title">
+          把生活減到最乾淨<br>
+          <span>把穿著留給最自在</span>
+        </h1>
+        <p class="hero-slogan">「素序 SŌJO —— 日系極簡微型膠囊衣櫥生活選品」</p>
+        <p class="hero-text">
+          拒絕快時尚的廉價消耗與衣櫥焦慮。我們以 100% 天然精梳棉麻、包容性落肩版型與經典極簡大地色系，打造一週 7 天隨性百搭的 3 款核心膠囊單品。零庫存浪費、小批量限量預購，讓質素穿著陪伴你的純粹日常。
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">探索膠囊單品</a>
+          <a href="#academic" class="btn btn-outline">檢視行銷學理分析 (SOP)</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">3 Items</span>
+            <span class="hero-stat-label">一週 7 天膠囊組合</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">280g</span>
+            <span class="hero-stat-label">頂級雙紗重磅精梳棉</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">NT$ 60</span>
+            <span class="hero-stat-label">全台超商常溫取貨</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Japanese Minimalist Hero Visual -->
+      <div class="hero-visual">
+        <div class="hero-card-art">
+          <div style="font-size: 0.8rem; letter-spacing: 0.2em; color: var(--text-light);">
+            COLLECTION 01 / 2026 AUTUMN
+          </div>
+          
+          <div class="vertical-calligraphy">
+            素・簡・純・粹
+          </div>
+
+          <div class="hero-card-bottom">
+            <h5>LESS IS ENOUGH</h5>
+            <p>純粹質素．男女通穿．永續常溫配送</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       BRAND STORY & VALUES (品牌故事與哲學)
+       ========================================================================== */ -->
+  <section class="brand-story-section" id="story">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Brand Philosophy</span>
+        <h2 class="section-title">品牌故事：素序的初衷</h2>
+        <p class="section-desc">從衣櫥的雜亂與浪費中甦醒，找回一件真正陪伴身體呼吸的好衣服。</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-content">
+          <blockquote class="story-quote">
+            「現代人的衣櫥塞滿了穿兩次就變形的衣服，每天出門前卻依然感到無衣可穿。」
+          </blockquote>
+          <p>
+            創辦人作為一名獨立微型創業者，深感快時尚氾濫帶來的資源浪費與審美疲勞。平價成衣過度添加化學固色劑、洗滌後起毛球縮水，而百貨設計師品牌動輒數千元的定價又包含過高實體店面租金與品牌溢價。
+          </p>
+          <p>
+            我們創立「素序 SŌJO」，日文意指「質素的秩序與日常的餘裕」。我們不盲從季節更迭的快節奏，專注於「微型膠囊衣櫥（Capsule Wardrobe）」理念——精選 3 款經典廓形單品，男女皆宜的微落肩剪裁，運用雙紗精梳重磅棉與微皺洗水亞麻，讓穿著者以最精準的件數，構建出兼具職場通勤與假日散策的極簡生活。
+          </p>
+
+          <div class="story-features">
+            <div class="story-feature-box">
+              <h4>01. 永續棉麻親膚</h4>
+              <p>選用通過 OEKO-TEX 友善環境無毒認證的高密度天然織物，透氣親膚不悶熱。</p>
+            </div>
+            <div class="story-feature-box">
+              <h4>02. 零庫存小量預購</h4>
+              <p>落實微型創業靈活性，採每雙週限量預約排單制，無多餘庫存呆滯，將利潤回饋用料。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-visual">
+          <div class="textile-card">
+            <div class="textile-header">
+              <span class="serif-font" style="font-weight: 600; color: var(--text-main);">素序選品工藝指標</span>
+              <span class="badge">JAPANESE STANDARD</span>
+            </div>
+
+            <div class="spec-item">
+              <span class="label">布料來源</span>
+              <span class="value">台灣在地精紡 OEKO-TEX 雙紗棉 / 亞麻</span>
+            </div>
+            <div class="spec-item">
+              <span class="label">版型哲學</span>
+              <span class="value">Genderless 微落肩立體包容剪裁</span>
+            </div>
+            <div class="spec-item">
+              <span class="label">配送機制</span>
+              <span class="value">常溫超商取貨（NT$ 60 低運費門檻）</span>
+            </div>
+            <div class="spec-item">
+              <span class="label">附贈心意</span>
+              <span class="value">隨包附天然雪松防潮木塊與護理小卡</span>
+            </div>
+            <div class="spec-item">
+              <span class="label">架站架構</span>
+              <span class="value">GitHub Pages 零主機成本敏捷原型</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ACADEMIC ANALYSIS SUMMARY (步驟 1 至 步驟 6 完整行銷企劃學理)
+       ========================================================================== -->
+  <section class="academic-section" id="academic">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Academic Framework & SOP</span>
+        <h2 class="section-title">行銷企劃 SOP 步驟 1–6 學理深度分析</h2>
+        <p class="section-desc">
+          遵循凌政文教授《行銷企劃》五階段標準流程與邱俊維博士授課指引，將創業動機、外部趨勢、內部防護、因果推論與 4P 方案完整落地。
+        </p>
+      </div>
+
+      <!-- Tab Navigation Buttons -->
+      <div class="academic-nav">
+        <button class="tab-btn active" data-tab="step1">
+          <span class="step-no">步驟 1</span>
+          <span>發掘痛點與動機</span>
+        </button>
+        <button class="tab-btn" data-tab="step2">
+          <span class="step-no">步驟 2</span>
+          <span>外部 PESTC 分析</span>
+        </button>
+        <button class="tab-btn" data-tab="step3">
+          <span class="step-no">步驟 3</span>
+          <span>內部盤點與假想敵</span>
+        </button>
+        <button class="tab-btn" data-tab="step4">
+          <span class="step-no">步驟 4</span>
+          <span>SWOT 四象限四部曲</span>
+        </button>
+        <button class="tab-btn" data-tab="step5">
+          <span class="step-no">步驟 5</span>
+          <span>SMART 與三超思維</span>
+        </button>
+        <button class="tab-btn" data-tab="step6">
+          <span class="step-no">步驟 6</span>
+          <span>STP 定位與 4P 組合</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Pain Points -->
+      <div class="tab-panel active" id="step1">
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <div>
+              <span class="step-tag">步驟 1 / 階段 1：啟動與分析</span>
+              <h3>發掘痛點與創業動機（三大維度切入）</h3>
+            </div>
+            <span class="badge">凌政文教授 SOP 第一階段</span>
+          </div>
+
+          <div class="pain-point-grid">
+            <div class="pain-box">
+              <div class="pain-box-num">01</div>
+              <h4>快時尚品質堪憂與環境負擔</h4>
+              <p>
+                市售平價服飾為壓低成本，大量使用石化聚酯纖維、劣質染劑與塑化固色劑。不僅洗滌兩次即領口鬆垮、起毛球變形，且造成巨大的環境微塑料污染與衣物廢棄問題，消費者缺乏耐穿安心感。
+              </p>
+            </div>
+            <div class="pain-box">
+              <div class="pain-box-num">02</div>
+              <h4>高街品牌高昂溢價與通路成本</h4>
+              <p>
+                百貨公司與連鎖設計師品牌定價居高不下（一件襯衫動輒 2,000~3,500 元），成本多半用於支付昂貴的商場抽成與實體裝潢。微型創業透過「GitHub Pages 零伺服器成本」結合常溫超取（60元），省去中介剝削，讓利於高級布料。
+              </p>
+            </div>
+            <div class="pain-box">
+              <div class="pain-box-num">03</div>
+              <h4>日常穿搭選擇障礙與美學缺失</h4>
+              <p>
+                現代青年生活步調緊湊，每日出門面對過度擁擠的衣櫥產生「決策疲勞」。市售衣服色彩過於花俏難以互相搭配，欠缺能兼顧「日系極簡、無性別包容剪裁、居家與輕通勤兩用」的經典膠囊單品。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: PESTC -->
+      <div class="tab-panel" id="step2">
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <div>
+              <span class="step-tag">步驟 2 / 階段 1：外部總體環境審視</span>
+              <h3>PESTC 總體環境宏觀深度分析</h3>
+            </div>
+            <span class="badge">五大外部維度</span>
+          </div>
+
+          <div class="pestc-grid">
+            <div class="pestc-card">
+              <div class="pestc-letter">P</div>
+              <h5>政治法律<br>(Political)</h5>
+              <p>經濟部標準檢驗局強化成衣游離甲醛、偶氮染料抽驗。本品牌堅持 100% 無毒天然原料，將法規標準化為消費者信任之護城河。</p>
+            </div>
+            <div class="pestc-card">
+              <div class="pestc-letter">E</div>
+              <h5>經濟環境<br>(Economic)</h5>
+              <p>面對通膨與物價攀升，青年消費者轉向「口紅效應」精緻剛需，追求小額可負擔的高質感衣著，搭配 60 元超取大幅降低下單猶豫期。</p>
+            </div>
+            <div class="pestc-card">
+              <div class="pestc-letter">S</div>
+              <h5>社會文化<br>(Sociocultural)</h5>
+              <p>日系「斷捨離」與「膠囊衣櫥 (Capsule Wardrobe)」蔚為風潮，追求一件多穿與生活餘裕，男女通穿無性別寬鬆版型深受 20~35 歲喜愛。</p>
+            </div>
+            <div class="pestc-card">
+              <div class="pestc-letter">T</div>
+              <h5>科技創新<br>(Technological)</h5>
+              <p>在地小批量數位打版與柔性供應鏈成熟，結合 Google Antigravity AI 輔助企劃與 GitHub Pages 零主機架站，讓微型個人敏捷發布。</p>
+            </div>
+            <div class="pestc-card">
+              <div class="pestc-letter">C</div>
+              <h5>綠色環保<br>(Clean Earth)</h5>
+              <p>落實 ESG 與綠色永續，採用在地天然棉麻與可降解無塑紙材包裝，縮短供應鏈碳足跡，呼應現代青年對循環慢時尚的認同。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Internal & Defense -->
+      <div class="tab-panel" id="step3">
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <div>
+              <span class="step-tag">步驟 3 / 階段 1：內部盤點與假想敵</span>
+              <h3>微型創業者內部資源評估與假想敵防護</h3>
+            </div>
+            <span class="badge">資源盤點與避險</span>
+          </div>
+
+          <div class="resource-defense-grid">
+            <div class="resource-subcard">
+              <h4>🎯 創辦人內部資源盤點（優劣勢）</h4>
+              <ul class="point-list">
+                <li><strong>內部優勢 (Strengths)：</strong>啟動敏捷、一人獨立微型創業無實體店租壓力；熟練運用 AI 工具與 GitHub Pages 靜態架站技術，營運管銷成本近乎為零；美學品味自主，能快速響應消費者反饋。</li>
+                <li><strong>內部劣勢 (Weaknesses)：</strong>啟動資金僅 3~5 萬元；初期小批量生產無法取得大廠巨量採購議價折扣；一人作業產能有限，需嚴防庫存積壓現金流斷裂。</li>
+              </ul>
+            </div>
+
+            <div class="resource-subcard">
+              <h4>🛡️ 假想敵辨認與定位防護之策</h4>
+              <ul class="point-list">
+                <li><strong>精準辨認假想敵：</strong>大型平價快時尚連鎖巨頭（版型參差不齊、化纖用料粗糙、大量滯銷銷毀）。</li>
+                <li><strong>我方定位防護策略：</strong>
+                  絕對不陷入低價價格戰；將戰場轉移至<strong>「看得見的天然織物纖維重磅感」</strong>與<strong>「一週 7 天極致百搭」</strong>；堅持「每雙週小批量預購登記」，以「透明、安心、耐穿」構築品牌防護壁壘。
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: SWOT -->
+      <div class="tab-panel" id="step4">
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <div>
+              <span class="step-tag">步驟 4 / 階段 1 產出：SWOT 因果推論</span>
+              <h3>SWOT 四象限四部曲綜合策略矩陣</h3>
+            </div>
+            <span class="badge">因果推論四部曲</span>
+          </div>
+
+          <div class="swot-matrix">
+            <div class="swot-quadrant">
+              <span class="swot-tag">SO 積極開拓策略</span>
+              <h4>發揮天然用料優勢，搶佔青年日系穿搭心智</h4>
+              <p>
+                結合 280g 雙紗重磅天然棉品質優勢與 60 元超取便利性，透過社群展示「3 件膠囊單品搭出一週 7 天風格」短影音與圖文，快速在 20~35 歲都會男女與大學生社群中擴散開拓。
+              </p>
+            </div>
+            <div class="swot-quadrant">
+              <span class="swot-tag">WO 借力補強策略</span>
+              <h4>借力常溫超取，化產能限制為「限量預購」稀缺感</h4>
+              <p>
+                針對初期資本與產能有限劣勢，藉由全台超商 48 小時取貨便利性，實施「限量登記預購制」，將產能限制轉化為「每批職人細緻車縫」的稀缺感，達成 100% 零庫存無滯銷。
+              </p>
+            </div>
+            <div class="swot-quadrant">
+              <span class="swot-tag">ST 防禦轉化策略</span>
+              <h4>公開布料檢驗與磅數細節，化解平價抄襲威脅</h4>
+              <p>
+                面對淘寶廉價成衣與快時尚外觀抄襲，主動公開紗線支數、重磅克重、耐水洗不變形測試報告，並以 QR Code 清楚標示生產洗滌建議，以極致透明度建立假想敵難以複製的品質防線。
+              </p>
+            </div>
+            <div class="swot-quadrant">
+              <span class="swot-tag">WT 避險聚焦策略</span>
+              <h4>嚴格控制款式數量，專注 3 款不敗經典明星單品</h4>
+              <p>
+                嚴禁初期過度擴充版型與多色庫存。聚焦於落肩重磅素T、立領休閒襯衫與錐形長褲 3 大高通用單品，確保原料採購集中、現金周轉健康，實現零負債微型創業穩健獲利。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: SMART & Three Transcends -->
+      <div class="tab-panel" id="step5">
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <div>
+              <span class="step-tag">步驟 5 / 階段 2：目標與定位</span>
+              <h3>SMART 企劃目標與三超前瞻思維</h3>
+            </div>
+            <span class="badge">30 天量化目標</span>
+          </div>
+
+          <div class="smart-grid">
+            <div>
+              <h4 style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 1rem;">
+                📊 30 天期中 MVP 可量化驗證目標
+              </h4>
+              <table class="smart-table">
+                <thead>
+                  <tr>
+                    <th>構面</th>
+                    <th>SMART 核心指標設定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>S (具體)</strong></td>
+                    <td>發布 GitHub Pages 品牌 MVP 網站，上架 3 款膠囊單品並開放登記表單。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>M (可衡量)</strong></td>
+                    <td>30 天內達成 300 次網頁瀏覽，並收集到至少 40 份真實預購意向登記。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>A (可達成)</strong></td>
+                    <td>透過校園同儕朋友圈、Dcard 穿搭版與 IG 分享，設定早鳥優惠價，指標穩健。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>R (相關性)</strong></td>
+                    <td>驗證青年客群對「日系極簡與無性別包容剪裁」的付費意願，作為期末量產依據。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>T (時限)</strong></td>
+                    <td>於學期第八週前完成 GitHub 部署上線，並在第十週前完成意向數據分析。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="transcend-box">
+              <h4>✨ 三超前瞻思維 (Three Transcends)</h4>
+              <div class="transcend-item">
+                <h5>1. 超前意識 (Forward-Thinking)</h5>
+                <p>以 3 件高頻剛需膠囊單品作為微型創業起手式，驗證市場版型喜好，為未來拓展日系生活周邊選品奠定堅實客群基石。</p>
+              </div>
+              <div class="transcend-item">
+                <h5>2. 超越常規 (Unconventional)</h5>
+                <p>打破男女服裝性別壁壘，採用「無性別微落肩繭型剪裁」，情侶可互穿共用衣櫥，一件多穿最大化衣服的使用壽命。</p>
+              </div>
+              <div class="transcend-item">
+                <h5>3. 超越期望 (Exceeding Expectations)</h5>
+                <p>每份預購包裹隨箱附贈「天然雪松防潮香氛木塊」與「手作純棉洗衣袋+日常洗滌小卡」，賦予開箱純淨儀式感。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 6: STP & 4P -->
+      <div class="tab-panel" id="step6">
+        <div class="analysis-card">
+          <div class="analysis-header">
+            <div>
+              <span class="step-tag">步驟 6 / 階段 2-3：定位與行銷組合</span>
+              <h3>STP 市場定位與 4P 行銷組合規劃</h3>
+            </div>
+            <span class="badge">期中終點里程碑</span>
+          </div>
+
+          <div class="stp-4p-grid">
+            <div class="stp-box">
+              <h4>📌 STP 市場定位宣言</h4>
+              <ul class="point-list">
+                <li><strong>市場區隔 (Segmentation)：</strong>年齡 20~35 歲注重著感舒適度、追求日系極簡美學、反感快時尚浪費的學生與職場新鮮人。</li>
+                <li><strong>目標市場 (Targeting)：</strong>崇尚「Less is more」生活哲學，偏好天然棉麻質地、重視實穿性與剪裁包容度的微文青族群。</li>
+                <li><strong>品牌定位 (Positioning)：</strong>「素序 SŌJO —— 把生活減到最乾淨，把穿著留給最自在。」專注於常溫超取日系膠囊衣櫥的微型原創選品。</li>
+              </ul>
+            </div>
+
+            <div class="four-p-box">
+              <h4>🎯 4P 行銷組合全案方案</h4>
+              <ul class="point-list">
+                <li><strong>產品 (Product)：</strong>3 款核心單品（280g 落肩重磅素T、微皺工裝立領長袖襯衫、錐形繭型九分長褲）。</li>
+                <li><strong>價格 (Price)：</strong>素T NT$ 490；立領襯衫 NT$ 890；長褲 NT$ 980；膠囊 3 件套裝享早鳥推廣價 NT$ 2,180（現省 180 元）。</li>
+                <li><strong>通路 (Place)：</strong>以個人 GitHub Pages 作為品牌形象與意向登記站，串接 7-11/全家 常溫超商取貨（運費僅需 60 元）。</li>
+                <li><strong>推廣 (Promotion)：</strong>發起「#一週極簡穿搭挑戰」短影音，示範 3 件衣服搭出 7 種通勤休閒造型，並於校園穿搭社團發起試穿活動。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       THREE CORE PRODUCT CARDS (三款商品卡片)
+       ========================================================================== -->
+  <section class="product-section" id="products">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle">Capsule Essentials</span>
+        <h2 class="section-title">素序．核心膠囊三單品</h2>
+        <p class="section-desc">以三件經過數十次打樣的經典版型，構築一週七天隨性俐落的日系日常。</p>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1: Heavyweight Tee -->
+        <article class="product-card">
+          <div class="product-image-container">
+            <span class="product-badge-corner">經典明星款</span>
+            <!-- Minimalist T-Shirt SVG -->
+            <svg class="apparel-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M65 35 C75 48 125 48 135 35 L175 60 L155 85 L140 78 L140 170 L60 170 L60 78 L45 85 L25 60 Z" fill="#E8E4DC" stroke="#9A7B56" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M65 35 C75 48 125 48 135 35" stroke="#9A7B56" stroke-width="2.5" fill="none"/>
+              <path d="M140 78 L60 78" stroke="#E2DDD5" stroke-dasharray="3 3"/>
+              <text x="100" y="125" text-anchor="middle" font-family="'Noto Serif JP', serif" font-size="11" fill="#736F66" letter-spacing="2">280g HEAVY TEE</text>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-series">ITEM 01 / ESSENTIAL TOP</span>
+            <h3 class="product-name">【經典重磅】雙紗落肩極簡素T</h3>
+            <p class="product-desc">
+              選用 280g/m² 頂級雙紗精梳厚磅純棉，領口雙針螺紋包邊抗洗不變形。微落肩寬版剪裁，單穿立體挺拔不激凸，男女皆宜。
+            </p>
+            <div class="product-specs">
+              <div class="spec-row">
+                <span>規格顏色</span>
+                <strong>和紙杏白 / 侘寂墨黑 / 煙嵐灰</strong>
+              </div>
+              <div class="spec-row">
+                <span>尺碼範圍</span>
+                <strong>S / M / L / XL（男女通穿）</strong>
+              </div>
+              <div class="spec-row">
+                <span>布料特性</span>
+                <strong>280g 雙紗精梳棉．高透氣親膚</strong>
+              </div>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">
+                NT$ 490 <span>/ 件</span>
+              </div>
+              <button class="btn btn-outline btn-sm quick-order-btn" data-product="【經典重磅】雙紗落肩極簡素T">登記意向</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: Stand Collar Shirt -->
+        <article class="product-card">
+          <div class="product-image-container">
+            <span class="product-badge-corner">熱銷推薦</span>
+            <!-- Minimalist Shirt SVG -->
+            <svg class="apparel-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M75 35 C85 40 115 40 125 35 L175 65 L158 85 L142 75 L142 172 L58 172 L58 75 L42 85 L25 65 Z" fill="#EAE6DE" stroke="#9A7B56" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M100 38 L100 172" stroke="#9A7B56" stroke-width="1.8"/>
+              <circle cx="100" cy="65" r="2.5" fill="#9A7B56"/>
+              <circle cx="100" cy="95" r="2.5" fill="#9A7B56"/>
+              <circle cx="100" cy="125" r="2.5" fill="#9A7B56"/>
+              <circle cx="100" cy="155" r="2.5" fill="#9A7B56"/>
+              <path d="M78 35 L88 45 L112 45 L122 35" fill="none" stroke="#9A7B56" stroke-width="2"/>
+              <text x="100" y="186" text-anchor="middle" font-family="'Noto Serif JP', serif" font-size="10" fill="#736F66" letter-spacing="1">STAND SHIRT</text>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-series">ITEM 02 / DAILY SHIRTING</span>
+            <h3 class="product-name">【輕旅漫步】日系自然微皺立領襯衫</h3>
+            <p class="product-desc">
+              日系洗水高支棉結合微皺工藝，保留天然布紋肌理，免熨燙即可穿出從容慵懶氛圍。小立領設計修飾頸線，可單穿或當輕薄外罩。
+            </p>
+            <div class="product-specs">
+              <div class="spec-row">
+                <span>規格顏色</span>
+                <strong>和紙米白 / 竹炭黑 / 亞麻淺褐</strong>
+              </div>
+              <div class="spec-row">
+                <span>尺碼範圍</span>
+                <strong>M / L / XL（寬版休閒剪裁）</strong>
+              </div>
+              <div class="spec-row">
+                <span>布料特性</span>
+                <strong>天然高支純棉．免燙微皺洗水</strong>
+              </div>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">
+                NT$ 890 <span>/ 件</span>
+              </div>
+              <button class="btn btn-outline btn-sm quick-order-btn" data-product="【輕旅漫步】日系自然微皺立領襯衫">登記意向</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: Tapered Trousers -->
+        <article class="product-card">
+          <div class="product-image-container">
+            <span class="product-badge-corner">百搭神褲</span>
+            <!-- Minimalist Pants SVG -->
+            <svg class="apparel-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 40 L140 40 L135 170 L108 170 L100 90 L92 170 L65 170 Z" fill="#E5E1D8" stroke="#9A7B56" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M60 52 L140 52" stroke="#9A7B56" stroke-width="1.8" stroke-dasharray="4 2"/>
+              <path d="M96 46 C96 46 100 56 104 46" stroke="#9A7B56" stroke-width="1.8" fill="none"/>
+              <text x="100" y="130" text-anchor="middle" font-family="'Noto Serif JP', serif" font-size="10" fill="#736F66" letter-spacing="1">TAPERED PANTS</text>
+            </svg>
+          </div>
+          <div class="product-body">
+            <span class="product-series">ITEM 03 / RELAX BOTTOM</span>
+            <h3 class="product-name">【隨性日常】鬆緊抽繩錐形繭型長褲</h3>
+            <p class="product-desc">
+              日系經典繭型微錐剪裁，修飾臀腿線條。腰部舒適彈性鬆緊帶結合隱藏抽繩，九分俐落長度露出腳踝，搭配帆布鞋或皮鞋皆相得益彰。
+            </p>
+            <div class="product-specs">
+              <div class="spec-row">
+                <span>規格顏色</span>
+                <strong>深焙棕 / 碳墨黑 / 灰卡其</strong>
+              </div>
+              <div class="spec-row">
+                <span>尺碼範圍</span>
+                <strong>S / M / L / XL（鬆緊調節腰圍）</strong>
+              </div>
+              <div class="spec-row">
+                <span>布料特性</span>
+                <strong>雙股抗皺混紡斜紋棉．微彈挺拔</strong>
+              </div>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">
+                NT$ 980 <span>/ 件</span>
+              </div>
+              <button class="btn btn-outline btn-sm quick-order-btn" data-product="【隨性日常】鬆緊抽繩錐形繭型長褲">登記意向</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bundle Offer Banner -->
+      <div class="bundle-offer-card">
+        <div class="bundle-info">
+          <span class="badge" style="background: var(--accent); color: #FFF; margin-bottom: 0.5rem;">期中發表限定早鳥套組</span>
+          <h4>【素序經典】膠囊三件成套組（素T + 襯衫 + 錐形褲）</h4>
+          <p>一件重磅素T、一件立領襯衫、一條百搭長褲，自由搭出 7 種風格。加贈「日本天然雪松香氛塊 + 手作純棉洗衣袋」！</p>
+        </div>
+        <div class="bundle-price-cta">
+          <div class="bundle-price">
+            <div class="original-price">原價 NT$ 2,360</div>
+            <div class="special-price">NT$ 2,180</div>
+          </div>
+          <button class="btn btn-primary quick-order-btn" data-product="【素序經典】膠囊三件成套組">搶先登記全套</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ONLINE PRE-ORDER INTENT REGISTRATION (線上預購意向登記表單)
+       ========================================================================== -->
+  <section class="registration-section" id="preorder">
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="form-intro">
+          <span class="section-subtitle">MVP Intent Survey</span>
+          <h3>線上預購意向登記</h3>
+          <p>本專案為萬能科大期中創業原型驗證。填寫登記無需預先付款，我們將在首批微型小批量烘製完成時優先通知您！</p>
+        </div>
+
+        <form id="intentForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="userName">您的稱呼 / 姓名 <span class="req">*</span></label>
+              <input type="text" id="userName" class="form-control" placeholder="例：林同學 / 陳先生" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="userContact">聯絡方式 (LINE ID 或 Email) <span class="req">*</span></label>
+              <input type="text" id="userContact" class="form-control" placeholder="例：line_id_123 或 email@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="productChoice">感興趣的膠囊單品 <span class="req">*</span></label>
+              <select id="productChoice" class="form-control" required>
+                <option value="">請選擇預購款式...</option>
+                <option value="【經典重磅】雙紗落肩極簡素T (NT$ 490)">【經典重磅】雙紗落肩極簡素T (NT$ 490)</option>
+                <option value="【輕旅漫步】日系自然微皺立領襯衫 (NT$ 890)">【輕旅漫步】日系自然微皺立領襯衫 (NT$ 890)</option>
+                <option value="【隨性日常】鬆緊抽繩錐形繭型長褲 (NT$ 980)">【隨性日常】鬆緊抽繩錐形繭型長褲 (NT$ 980)</option>
+                <option value="【素序經典】膠囊三件成套組 (早鳥 NT$ 2,180)">【素序經典】膠囊三件成套組 (早鳥 NT$ 2,180)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sizeChoice">預期尺碼與身形參考</label>
+              <select id="sizeChoice" class="form-control">
+                <option value="M (適合 160-170cm 微寬鬆)">M 號 (建議 160-170cm 微寬鬆)</option>
+                <option value="S (適合 150-160cm 合身舒適)">S 號 (建議 150-160cm 合身舒適)</option>
+                <option value="L (適合 170-180cm 俐落垂墜)">L 號 (建議 170-180cm 俐落垂墜)</option>
+                <option value="XL (適合 180cm以上/寬鬆Oversized)">XL 號 (建議 180cm以上/寬鬆Oversized)</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">取貨方式偏好（驗證 4P 通路假設）</label>
+              <div class="checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="radio" name="shippingPreference" value="全台超商常溫取貨 (NT$ 60)" checked>
+                  <span>7-11 / 全家 超商常溫取貨（運費僅 NT$ 60，滿千免運）</span>
+                </label>
+                <label class="custom-checkbox">
+                  <input type="radio" name="shippingPreference" value="校園面交自取 (萬能科大 G104 教室)">
+                  <span>校園自取（萬能科技大學 G104 教室面交免運費）</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="userFeedback">您對日系極簡膠囊衣櫥的期待或建議？（非必填）</label>
+              <textarea id="userFeedback" class="form-control" rows="3" placeholder="例如：希望增加何種顏色？對版型衣長有何建議？"></textarea>
+              <div class="form-help">您的寶貴意見將納入期末實踐與打版優化分析中！</div>
+            </div>
+          </div>
+
+          <div class="submit-btn-wrap">
+            <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 320px;">
+              確認送出預購意向登記
+            </button>
+          </div>
+        </form>
+
+        <!-- Simulated Realtime Intent Log (證明 MVP 具備互動與驗證功能) -->
+        <div class="intent-history-box">
+          <h5>
+            <span>即時意向登記動態（本地模擬存儲）</span>
+            <span class="badge" id="intentCounter">已收集 12 筆意向</span>
+          </h5>
+          <ul class="intent-list" id="intentList">
+            <li><span>林*安 同學 (M號) - 膠囊三件成套組</span><span>3分鐘前</span></li>
+            <li><span>張*婷 先生 (S號) - 雙紗落肩極簡素T</span><span>25分鐘前</span></li>
+            <li><span>黃*豪 先生 (L號) - 自然微皺立領襯衫</span><span>1小時前</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MODAL CONFIRMATION DIALOG
+       ========================================================================== -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <div class="modal-icon">✓</div>
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.8rem; color: var(--text-main);">意向登記成功！</h3>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        感謝您參與<strong>「素序 SŌJO」</strong>微型創業原型測試。<br>
+        我們已記錄您的意向款式與聯絡資訊，首批限量手作完成時將以超取常溫方式第一時間通知您！
+      </p>
+      <div style="background: var(--bg-primary); padding: 1rem; border-radius: 4px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; text-align: left;" id="modalSummary">
+        <!-- Filled by JS -->
+      </div>
+      <button class="btn btn-primary btn-sm" id="modalOkBtn" style="width: 100%;">好的，了解</button>
+    </div>
+  </div>
+
+  <!-- Floating Button -->
+  <a href="#preorder" class="floating-cta" aria-label="前往預購意向登記">
+    <span>✍️ 登記預購意向</span>
+  </a>
+
+  <!-- ==========================================================================
+       FOOTER & COURSE ACCREDITATION
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="nav-brand" style="margin-bottom: 1rem;">
+            <span class="brand-kanji">素</span>
+            <span class="brand-name">素序 SŌJO</span>
+          </div>
+          <p>
+            「把生活減到最乾淨，把穿著留給最自在。」<br>
+            以日系極簡美學與永續織物為本，提供兼顧職場與日常散策的膠囊衣著選品。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>課程學理依據</h5>
+          <p>
+            萬能科技大學《創意發想與實踐》（11501）<br>
+            授課教師：邱俊維 博士<br>
+            學理教材：凌政文 教授《行銷企劃》SOP 五階段<br>
+            實踐規格：100% 個人微型創業專案（零伺服器主機成本）
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>技術與發布平台</h5>
+          <ul class="footer-links">
+            <li>• 原型工具：Google Antigravity App (v2.28.2)</li>
+            <li>• 託管發布：GitHub Pages (Static Hosting)</li>
+            <li>• 程式架構：Single-File HTML5 / CSS3 / Vanilla JS</li>
+            <li>• 配送規劃：7-11 / 全家 超商常溫 60 元物流</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 素序 SŌJO APPAREL. 萬能科技大學創意發想與實踐期中專案成果展示. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       INTERACTIVE JAVASCRIPT
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme Switcher Logic (可切換 4 種不同日系風格)
+      const themeSelect = document.getElementById('themeSelect');
+      const rootHtml = document.documentElement;
+
+      // Read saved theme if exists
+      const savedTheme = localStorage.getItem('sojo_theme') || 'wabi-sabi';
+      rootHtml.setAttribute('data-theme', savedTheme);
+      themeSelect.value = savedTheme;
+
+      themeSelect.addEventListener('change', (e) => {
+        const selected = e.target.value;
+        rootHtml.setAttribute('data-theme', selected);
+        localStorage.setItem('sojo_theme', selected);
+      });
+
+      // 2. Tab Navigation for Academic Framework (步驟 1 至 步驟 6 切換)
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabPanels.forEach(p => p.classList.remove('active'));
+
+          btn.classList.add('active');
+          const targetTab = btn.getAttribute('data-tab');
+          const activePanel = document.getElementById(targetTab);
+          if (activePanel) {
+            activePanel.classList.add('active');
+          }
+        });
+      });
+
+      // 3. Quick Order Buttons Click Handler
+      const quickOrderBtns = document.querySelectorAll('.quick-order-btn');
+      const productSelect = document.getElementById('productChoice');
+
+      quickOrderBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const productName = btn.getAttribute('data-product');
+          // Scroll smoothly to preorder form
+          const preorderSection = document.getElementById('preorder');
+          preorderSection.scrollIntoView({ behavior: 'smooth' });
+
+          // Auto select product in dropdown
+          for (let i = 0; i < productSelect.options.length; i++) {
+            if (productSelect.options[i].text.includes(productName) || productSelect.options[i].value.includes(productName)) {
+              productSelect.selectedIndex = i;
+              break;
+            }
+          }
+        });
+      });
+
+      // 4. Intent Registration Form Submit & LocalStorage
+      const intentForm = document.getElementById('intentForm');
+      const confirmModal = document.getElementById('confirmModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalOkBtn = document.getElementById('modalOkBtn');
+      const modalSummary = document.getElementById('modalSummary');
+      const intentList = document.getElementById('intentList');
+      const intentCounter = document.getElementById('intentCounter');
+
+      // Load existing intent records
+      let records = JSON.parse(localStorage.getItem('sojo_intents') || '[]');
+      updateIntentDisplay();
+
+      intentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('userName').value.trim();
+        const contact = document.getElementById('userContact').value.trim();
+        const product = document.getElementById('productChoice').value;
+        const size = document.getElementById('sizeChoice').value;
+        const shipping = document.querySelector('input[name="shippingPreference"]:checked')?.value || '超商取貨';
+        const feedback = document.getElementById('userFeedback').value.trim();
+
+        const newRecord = {
+          name: name,
+          contact: contact,
+          product: product,
+          size: size,
+          shipping: shipping,
+          feedback: feedback,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        records.unshift(newRecord);
+        localStorage.setItem('sojo_intents', JSON.stringify(records));
+
+        // Show Modal Summary
+        modalSummary.innerHTML = `
+          <div><strong>登記姓名：</strong>${escapeHtml(name)}</div>
+          <div><strong>聯絡方式：</strong>${escapeHtml(contact)}</div>
+          <div><strong>預約單品：</strong>${escapeHtml(product)}</div>
+          <div><strong>預定尺碼：</strong>${escapeHtml(size)}</div>
+          <div><strong>取件方式：</strong>${escapeHtml(shipping)}</div>
+        `;
+
+        confirmModal.style.display = 'flex';
+        intentForm.reset();
+        updateIntentDisplay();
+      });
+
+      function closeModal() {
+        confirmModal.style.display = 'none';
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalOkBtn.addEventListener('click', closeModal);
+      confirmModal.addEventListener('click', (e) => {
+        if (e.target === confirmModal) closeModal();
+      });
+
+      function updateIntentDisplay() {
+        const total = 12 + records.length;
+        intentCounter.textContent = `已收集 ${total} 筆意向`;
+
+        if (records.length > 0) {
+          const recent = records.slice(0, 5);
+          intentList.innerHTML = recent.map(r => {
+            const maskedName = r.name.length > 1 ? r.name[0] + '*' + r.name.slice(2) : r.name;
+            return `<li><span>${escapeHtml(maskedName)} - ${escapeHtml(r.product.split(' ')[0])}</span><span>${r.timestamp}</span></li>`;
+          }).join('') + `
+            <li><span>林*安 同學 - 膠囊三件套</span><span>上午 10:14</span></li>
+            <li><span>張*婷 先生 - 雙紗落肩素T</span><span>上午 09:30</span></li>
+          `;
+        }
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    });
+  </script>
+</body>
+</html>
